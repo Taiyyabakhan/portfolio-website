@@ -1,41 +1,59 @@
 import React from 'react'
-import Profile from '../../assets/home.jpg';
+import Profile from '../../assets/hero.jpeg';
 import { Link } from 'react-router';
-import { RiArrowRightLine } from "react-icons/ri";
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import Taiyyaba_khan_frontend from '../../pdf/Taiyyaba_khan(frontend).pdf';
 import './home.css';
-
 
 const Home = () => {
   return (
-    <section className='home-container grid'>
-      <img src={Profile} alt="" className='home-img' />
+    <section className='hero-section'>
+      <div className="hero-container">
+        <div className="hero-left">
+          <div className="profile-image-wrapper">
+            <img src={Profile} alt="Taiyyaba Khan" className='profile-image' />
+          </div>
+        </div>
 
-
-      <div className="-home-content">
-        <h1 className='home-title'>
-          <span>I'm Taiyyaba Khan <br/>Web Developer</span>
-        </h1>
-
-        <p className='home-description'>
-            I'm a passionate B.Tech IT student and aspiring web developer with hands-on experience 
-            in building interactive and responsive applications. I have worked on projects like 
-            portfolio websites, e-commerce platforms, and clone websites using React, HTML, CSS, 
-            and JavaScript. With a strong foundation in Python and an interest in backend 
-            development.    
-        </p>
-
-        <Link to="/about" className='button'>More About Me 
-        <span className="button-icon">
-          <RiArrowRightLine />
-        </span>
-        </Link>
+        <div className="hero-right">
+          <div className="hero-content">
+            <h1 className="hero-title">
+              Hi, I'm Taiyyaba Khan 
+            </h1>
+            
+            <h2 className="hero-subtitle">
+              Frontend Developer | React & Python
+            </h2>
+            
+            <p className="hero-tagline">
+              I build scalable web applications with modern frontend design and efficient backend systems.
+            </p>
+            
+            <div className="hero-buttons">
+              <Link to="/portfolio" className='btn btn-primary'>
+                View Projects
+              </Link>
+              
+              <a href={Taiyyaba_khan_frontend} download className='btn btn-secondary'>
+                Download Resume
+              </a>
+            </div>
+            
+            <div className="social-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="social-link">
+                <FaGithub />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link">
+                <FaLinkedin />
+              </a>
+              <a href="mailto:taiyyabakhan817@gmail.com" className="social-link">
+                <FaEnvelope />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div className="color-block"></div>
-
     </section>
-    
-
   )
 }
 

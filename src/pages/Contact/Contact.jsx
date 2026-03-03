@@ -1,9 +1,7 @@
 import React, { useState, useRef } from 'react'
 import { RiMap2Line, RiUser3Line, RiMailLine, RiBook2Line, RiSendPlaneLine  } from "react-icons/ri";
-import './contact.css'
 import emailjs from '@emailjs/browser';
-
-
+import './contact.css'
 
 const Contact = () => {
 
@@ -37,37 +35,22 @@ const sendEmail = (e) => {
     setTimeout(() => setFeedbackMessage(''), 3000)
     return;
   }
-    const sendEmail = (e) => {
-    e.preventDefault();
 
-    emailjs
-      .sendForm('service_hma0irk', '', form.current, {
-        publicKey: 'YOUR_PUBLIC_KEY',
-      })
-      .then(
-        () => {
-          console.log('SUCCESS!');
-        },
-        (error) => {
-          console.log('FAILED...', error.text);
-        },
-      );
-  };
-
-
-/*  emailjs
-  .sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form.current, {
-    publicKey: 'YOUR_PUBLIC_KEY',
-  })
-  .then(
-    () => {
-      console.log('SUCCESS!');
-    },
-    (error) => {
-      console.log('FAILED...', error.text);
-    }
-  );
-  */
+  emailjs
+    .sendForm('service_dra2a9c', 'template_8rkyd9k', form.current, {
+      publicKey: 'JAJ5GUJadBTMwWx13',
+    })
+    .then(
+      (result) => {
+        console.log('Email successfully sent!', result);
+        alert('Message sent successfully!');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      },
+      (error) => {
+        console.log('Failed to send email:', error);
+        alert('Failed to send message. Please try again.');
+      }
+    );
 };
 
   return (
@@ -92,8 +75,8 @@ const sendEmail = (e) => {
               <RiUser3Line />
             </span>
             <div>
-              <h3 className="contact-title">Internships</h3>
-              <p className="contact-data">Open to Internship Opportunities</p>
+              <h3 className="contact-title">Internships/Full Time</h3>
+              <p className="contact-data">Open to Internship & Full Time Opportunities</p>
             </div>
           </div>
 

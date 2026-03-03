@@ -1,4 +1,8 @@
-.about-container,
+.about-container {
+    width: 100%;
+    max-width: 100%;
+}
+
 .info-list,
 .stats,
 .skills-container,
@@ -9,10 +13,62 @@
     gap: 1.75rem;
 }
 
+.section {
+    padding-top: 6rem;
+}
+
 .section-title {
     font-size: var(--h2-font-size);
     margin-bottom: 3rem; 
 }
+
+.about-text {
+    font-size: var(--normal-font-size);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    color: var(--title-color);
+}
+
+.about-description {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-subtitle {
+    font-size: var(--large-font-size);
+    font-weight: var(--weight-700);
+    color: var(--first-color);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.about-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.about-list-item {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: var(--normal-font-size);
+    color: var(--title-color);
+    line-height: 1.5;
+}
+
+.about-list-item::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--first-color);
+    font-weight: bold;
+}
+
 .section-subtitle {
     font-size: var(--h3-font-size);
     font-weight: var(--weight-700);
@@ -136,6 +192,27 @@
     row-gap: 3rem;
 }
 
+.resume-group-title {
+    font-size: var(--h2-font-size);
+    font-weight: var(--weight-700);
+    color: var(--first-color);
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.resume-group-title::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background-color: var(--first-color);
+    border-radius: 2px;
+}
+
 .resume-item {
     padding-left: 3.75rem;
     position: relative;
@@ -170,7 +247,8 @@
     padding: 0.25rem 0.75rem;
     border-radius: 1rem;
     font-size: var(--small-font-size);
-    color: var(--text-color);
+    color: var(--first-color);
+    font-weight: var(--weight-600);
 }
 
 .resume-subtitle {
