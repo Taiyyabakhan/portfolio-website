@@ -1,12 +1,38 @@
 .portfolio-container {
+    display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .portfolio-card{
     background-color: var(--container-color);
     padding: 1.5rem;
     border-radius: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    border-color: var(--first-color);
+}
+
+.dark-theme .portfolio-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dark-theme .portfolio-card:hover {
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+    border-color: var(--first-color);
 }
 
 .portfolio-img-wrapper {
@@ -64,4 +90,140 @@
 
 .link-icon {
     font-size: 1.25rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .portfolio-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        max-width: 1000px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .portfolio-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        max-width: 800px;
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .portfolio-card {
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .portfolio-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .dark-theme .portfolio-card {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .dark-theme .portfolio-card:hover {
+        box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .portfolio-title {
+        font-size: var(--large-font-size);
+        margin-block: 1.5rem 0.5rem;
+    }
+    
+    .portfolio-description {
+        font-size: var(--small-font-size);
+        line-height: 1.5;
+    }
+    
+    .portfolio-skills {
+        padding-inline: 0.75rem;
+        height: 34px;
+        border-radius: 1rem;
+        margin-block: 1.5rem;
+    }
+    
+    .portfolio-skill {
+        width: 16px;
+    }
+    
+    .portfolio-link {
+        font-size: var(--normal-font-size);
+    }
+    
+    .link-icon {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        max-width: 375px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+    
+    .portfolio-card {
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .portfolio-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .dark-theme .portfolio-card {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .dark-theme .portfolio-card:hover {
+        box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .portfolio-title {
+        font-size: var(--large-font-size);
+        margin-block: 1.5rem 0.5rem;
+    }
+    
+    .portfolio-description {
+        font-size: var(--small-font-size);
+        line-height: 1.5;
+    }
+    
+    .portfolio-skills {
+        padding-inline: 0.75rem;
+        height: 34px;
+        border-radius: 1rem;
+        margin-block: 1.5rem;
+    }
+    
+    .portfolio-skill {
+        width: 16px;
+    }
+    
+    .portfolio-link {
+        font-size: var(--normal-font-size);
+    }
+    
+    .link-icon {
+        font-size: 1.25rem;
+    }
 }

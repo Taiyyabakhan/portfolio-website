@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { links } from '../../Data';
 import { NavLink } from 'react-router';
-import { RiMoonLine, RiSunLine } from "react-icons/ri";
+import { RiMoonLine, RiSunLine, RiMenu3Line, RiCloseLine } from "react-icons/ri";
 import './navbar.css';
 
 const Navbar = () => {
   const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     // Check for saved theme preference or default to light
@@ -29,10 +30,30 @@ const Navbar = () => {
     }
   };
 
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
   return (
     <nav className='nav'>
+      {/* Logo/Brand */}
+      <div className='nav-brand'>
+        <a href='/' className='nav-logo'>
+          Taiyyaba
+        </a>
+      </div>
+
+      {/* Mobile Menu Toggle */}
+      <button 
+        className='mobile-menu-toggle'
+        onClick={toggleMobileMenu}
+        title="Toggle menu"
+      >
+        {isMobileMenuOpen ? <RiCloseLine /> : <RiMenu3Line />}
+      </button>
+
       <div className="nan-menu">
-        <ul className='nav-list grid'>
+        <ul className={`nav-list grid ${isMobileMenuOpen ? 'mobile-menu-open' : ''}`}>
           {links.map(({name, icon, path}, index) => {
             return(
               <li className='nav-item' key={index}>
